@@ -3,33 +3,58 @@
 <title>Chandraprakash Vaishnav | Data & Business Analyst</title>
 <meta name="description" content="Portfolio of Chandraprakash Vaishnav: Data Analyst, Business Analyst and MIS Analyst.">
 <style>
-:root{--bg:#f5f7fb;--c:#fff;--t:#17233b;--m:#62708a;--a:#1f4e9c;--s:#e8eefa;--l:#d9e1ef}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1424;--c:#161f35;--t:#eaf0ff;--m:#9fadc8;--a:#86adf0;--s:#202d4b;--l:#2a3a5c}}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:62px}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Segoe UI",Roboto,Arial,sans-serif}
-a{color:var(--a)}.w{max-width:1000px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;background:var(--c);border-bottom:1px solid var(--l);z-index:9}
-nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:13px 0}nav a{color:var(--m);text-decoration:none;font-weight:600;font-size:14px}
-section{padding:38px 0}h2{color:var(--a);margin:0 0 16px;font-size:24px}
-.hero{text-align:center;padding:56px 0 30px}.hero h1{font-size:clamp(30px,6vw,48px);margin:8px 0}.role{color:var(--a);font-weight:700;font-size:19px}
-.hero p{max-width:680px;margin:14px auto;color:var(--m)}.ph{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--a)}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:18px}.card h3{margin:0 0 4px;font-size:17px}.m{color:var(--m)}
-.tag{display:inline-block;background:var(--s);color:var(--a);border-radius:20px;padding:2px 11px;font-size:13px;font-weight:600;margin:3px 4px 0 0}
-button,.b{font:inherit;font-weight:600;border:1.5px solid var(--a);background:var(--a);color:var(--c);border-radius:8px;padding:7px 15px;cursor:pointer;text-decoration:none;display:inline-block;margin:3px 4px 0 0}
-.o{background:none;color:var(--a)}.bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bar button{padding:4px 10px;font-size:13px}
-.lv{height:7px;background:var(--s);border-radius:5px;margin-top:4px}.lv i{display:block;height:7px;background:var(--a);border-radius:5px}
-.pi{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px}
-#adm{position:fixed;bottom:12px;right:12px;left:12px;background:var(--c);border:1px solid var(--l);border-radius:12px;padding:8px;z-index:20;display:none;text-align:center}
-#md{position:fixed;inset:0;background:#0007;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:30;padding:20px}
-#md>div{background:var(--c);border-radius:12px;padding:20px;width:100%;max-width:520px}
+:root{--bg:#070b18;--c:rgba(255,255,255,.055);--t:#eaf0ff;--m:#9aa9c9;--a:#7c9cff;--a2:#38e1ff;--a3:#b57cff;--s:rgba(124,156,255,.14);--l:rgba(255,255,255,.12);--g:linear-gradient(135deg,#6d8cff,#38e1ff 55%,#b57cff)}
+@media(prefers-color-scheme:light){:root{--bg:#eef2fb;--c:rgba(255,255,255,.7);--t:#15203a;--m:#5a6885;--a:#3558d6;--a2:#0891b2;--a3:#7c3aed;--s:rgba(53,88,214,.1);--l:rgba(30,50,110,.14);--g:linear-gradient(135deg,#3558d6,#0891b2 55%,#7c3aed)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 20% 0,rgba(124,156,255,.18),transparent 55%),radial-gradient(ellipse at 90% 90%,rgba(181,124,255,.16),transparent 50%)}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--l) 1px,transparent 1px),linear-gradient(90deg,var(--l) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:380px;height:380px;background:#4f6dff;top:-80px;left:-60px}
+.bg i:nth-child(2){width:320px;height:320px;background:#16c8e8;top:45%;right:-80px;animation-delay:-5s}
+.bg i:nth-child(3){width:340px;height:340px;background:#a35bff;bottom:-100px;left:30%;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,-50px) scale(1.15)}}
+a{color:var(--a2)}.w{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:10px;z-index:9;padding:0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:7px;max-width:max-content;margin:auto;background:var(--c);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:40px;box-shadow:0 8px 30px #0003}
+nav a{color:var(--m);text-decoration:none;font-weight:600;font-size:13px;padding:6px 13px;border-radius:30px;transition:.25s}nav a:hover{background:var(--g);color:#fff}
+section{padding:36px 0}
+h2{margin:0 0 20px;font-size:26px;display:inline-block;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+h2:after{content:"";position:absolute;left:0;bottom:-6px;width:55%;height:3px;border-radius:3px;background:var(--g)}
+.stage{display:flex;flex-direction:column;align-items:center;padding-top:30px;perspective:900px}
+.cube{width:90px;height:90px;position:relative;transform-style:preserve-3d;animation:rot 18s linear infinite;margin:34px 0 26px}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;border:1px solid #fff5;background:linear-gradient(135deg,#6d8cff99,#b57cff88);backdrop-filter:blur(3px);box-shadow:inset 0 0 20px #fff3,0 0 25px #6d8cff66}
+.cube b:nth-child(1){transform:translateZ(45px)}.cube b:nth-child(2){transform:rotateY(180deg) translateZ(45px)}.cube b:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes rot{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.hero{text-align:center;padding:0 0 26px}
+.hero h1{font-size:clamp(32px,7vw,58px);margin:10px 0 4px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
+.role{font-weight:700;font-size:19px;color:var(--t);opacity:.9}.hero p{max-width:680px;margin:14px auto 20px;color:var(--m)}
+.ph{width:124px;height:124px;border-radius:50%;object-fit:cover;padding:4px;background:var(--g);box-shadow:0 0 40px #6d8cff66}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;perspective:1000px}
+.card{background:var(--c);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:18px;padding:20px;box-shadow:0 10px 34px #0003;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .3s,border-color .3s;animation:up .7s both;position:relative}
+.card:hover{border-color:var(--a);box-shadow:0 18px 50px #0005,0 0 30px #6d8cff33}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.card h3{margin:0 0 4px;font-size:17px}.m{color:var(--m)}
+.tag{display:inline-block;background:var(--s);color:var(--a2);border:1px solid var(--l);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:600;margin:4px 5px 0 0}
+button,.b{font:inherit;font-weight:600;border:1px solid transparent;background:var(--g);color:#fff;border-radius:30px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 5px 0 0;transition:.25s;box-shadow:0 6px 20px #6d8cff44}
+button:hover,.b:hover{transform:translateY(-2px);box-shadow:0 10px 28px #6d8cff77}
+.o{background:transparent;color:var(--a2);border-color:var(--a);box-shadow:none}.o:hover{background:var(--s)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bar button{padding:4px 12px;font-size:13px}
+.lv{height:6px;background:var(--s);border-radius:5px;margin-top:5px}.lv i{display:block;height:6px;background:var(--g);border-radius:5px;box-shadow:0 0 10px #38e1ff88}
+.pi{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+#chips{margin-bottom:14px}
+#adm{position:fixed;bottom:12px;right:12px;left:12px;background:var(--c);backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:16px;padding:8px;z-index:20;display:none;text-align:center}
+#md{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:30;padding:20px}
+#md>div{background:var(--bg);border:1px solid var(--l);border-radius:18px;padding:22px;width:100%;max-width:520px}
 label{display:block;font-weight:600;margin:10px 0 3px;font-size:14px}
-input,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--l);border-radius:8px;background:var(--bg);color:var(--t)}input[type=checkbox]{width:auto}
-footer{text-align:center;color:var(--m);padding:26px;font-size:13px}.dr{border-style:dashed;opacity:.8}
+input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--l);border-radius:10px;background:var(--s);color:var(--t)}input[type=checkbox]{width:auto}
+footer{text-align:center;color:var(--m);padding:30px;font-size:13px}.dr{border-style:dashed;opacity:.65}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
 <header><div class="w"><nav><a href="#top">Home</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav></div></header>
 <main class="w">
-<div class="hero" id="top"></div>
+<div class="stage"><div class="cube"><b>SQL</b><b>Excel</b><b>Power BI</b><b>Python</b><b>MIS</b><b>KPI</b></div><div class="hero" id="top"></div></div>
 <section id="skills"><h2>Skills</h2><div id="skills_l"></div></section>
 <section id="experience"><h2>Experience</h2><div class="g" id="experience_l"></div></section>
 <section id="projects"><h2>Projects and Work Samples</h2><div id="chips"></div><div class="g" id="projects_l"></div></section>
@@ -105,5 +130,6 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a")
 async function chk(){const{data:{user}}=await db.auth.getUser();let a=false;
  if(user){const r=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();a=!!r.data;if(!a){await db.auth.signOut();alert("This account is not an admin.")}}
  admin=a;await load()}
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest(".card");document.querySelectorAll(".card[style*='--rx']").forEach(x=>{if(x!==c){x.style.removeProperty("--rx");x.style.removeProperty("--ry")}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(px*10)+"deg");c.style.setProperty("--rx",(-py*10)+"deg")});
 $("yr").textContent=new Date().getFullYear();chk();
 </script></body></html>
