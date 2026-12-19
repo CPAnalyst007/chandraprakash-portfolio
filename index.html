@@ -22,7 +22,7 @@ nav a{color:var(--m);text-decoration:none;font-weight:600;font-size:13px;padding
 section{padding:36px 0}
 h2{margin:0 0 20px;font-size:26px;display:inline-block;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
 h2:after{content:"";position:absolute;left:0;bottom:-6px;width:55%;height:3px;border-radius:3px;background:var(--g)}
-.stage{display:flex;flex-direction:column;align-items:center;padding-top:30px;perspective:900px}
+.stage{display:flex;flex-direction:column;align-items:center;padding-top:44px}
 .cube{width:90px;height:90px;position:relative;transform-style:preserve-3d;animation:rot 18s linear infinite;margin:34px 0 26px}
 .cube b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#fff;border:1px solid #fff5;background:linear-gradient(135deg,#6d8cff99,#b57cff88);backdrop-filter:blur(3px);box-shadow:inset 0 0 20px #fff3,0 0 25px #6d8cff66}
 .cube b:nth-child(1){transform:translateZ(45px)}.cube b:nth-child(2){transform:rotateY(180deg) translateZ(45px)}.cube b:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
@@ -30,7 +30,7 @@ h2:after{content:"";position:absolute;left:0;bottom:-6px;width:55%;height:3px;bo
 .hero{text-align:center;padding:0 0 26px}
 .hero h1{font-size:clamp(32px,7vw,58px);margin:10px 0 4px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
 .role{font-weight:700;font-size:19px;color:var(--t);opacity:.9}.hero p{max-width:680px;margin:14px auto 20px;color:var(--m)}
-.ph{width:124px;height:124px;border-radius:50%;object-fit:cover;padding:4px;background:var(--g);box-shadow:0 0 40px #6d8cff66}
+.ph{width:124px;height:124px;border-radius:50%;padding:4px;background:var(--g);box-shadow:0 0 40px #6d8cff66;margin:0 auto}.ph i{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;perspective:1000px}
 .card{background:var(--c);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:18px;padding:20px;box-shadow:0 10px 34px #0003;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,box-shadow .3s,border-color .3s;animation:up .7s both;position:relative}
 .card:hover{border-color:var(--a);box-shadow:0 18px 50px #0005,0 0 30px #6d8cff33}
@@ -72,7 +72,7 @@ h2{font-size:30px}
 <canvas id="cv"></canvas><div class="glow" id="gl"></div><div class="bg"><i></i><i></i><i></i></div>
 <header><div class="w"><nav><a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav></div></header>
 <main class="w">
-<div class="stage"><div class="cube"><b>SQL</b><b>Excel</b><b>Power BI</b><b>Python</b><b>MIS</b><b>KPI</b></div><div class="hero" id="top"></div></div>
+<div class="stage"><div class="hero" id="top"></div></div>
 <div class="mq"><div id="mq"></div></div>
 <section id="about"><h2>About Me</h2><div class="g" id="about_l"></div></section>
 <section id="skills"><h2>Skills</h2><div id="skills_l"></div></section>
@@ -89,6 +89,7 @@ h2{font-size:30px}
 const URL_="https://gcmujojmxaxdduhuxnbw.supabase.co",KEY="sb_publishable_gt_jXHlcA9iErLy5JGdK8A_t8YkZnb_",BK="portfolio";
 const db=supabase.createClient(URL_,KEY);
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pp=u=>{const[b,h=""]=String(u||"").split("#"),q=new URLSearchParams(h);return{b,z:+q.get("z")||1,x:q.has("x")?+q.get("x"):50,y:q.has("y")?+q.get("y"):50}};
 const ok=u=>/^https:\/\//.test(u||"")?u:"";
 const P=[["is_published","Show on website","bool"],["sort_order","Order (1 = first)","number"]];
 const T={
@@ -109,7 +110,7 @@ const add=t=>admin?`<button data-e="${t}">+ Add</button>`:"";
 const mon=d=>d?new Date(d).toLocaleDateString("en",{month:"short",year:"numeric"}):"";
 function render(){
  const p=D.profiles[0]||{};
- $("top").innerHTML=`${p.profile_image_url?`<img class="ph" src="${esc(ok(p.profile_image_url))}" alt="">`:""}<h1>${esc(p.full_name||"Chandraprakash Vaishnav")}</h1><div class="role"><span id="ty"></span><span class="cur">|</span></div><div class="sub">${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}</div><p>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#contact">Contact Me</a>${admin?`<div class="bar" style="justify-content:center"><button data-e="profiles" data-i="${p.id||""}">Edit profile and resume</button></div>`:""}`;
+ $("top").innerHTML=`${p.profile_image_url?(()=>{const a=pp(p.profile_image_url);return`<div class="ph"><i><img src="${esc(ok(a.b))}" alt="" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i></div>`})():""}<h1>${esc(p.full_name||"Chandraprakash Vaishnav")}</h1><div class="role"><span id="ty"></span><span class="cur">|</span></div><div class="sub">${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}</div><p>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#contact">Contact Me</a>${admin?`<div class="bar" style="justify-content:center"><button data-e="profiles" data-i="${p.id||""}">Edit profile and resume</button></div>`:""}`;
  const FA=[["Data Analyst","Excel, SQL, Python and Power BI: cleaning, analysing and visualising data to find trends and gaps."],["Business Analyst","Requirement gathering, process mapping, user stories, documentation and UAT support."],["MIS Analyst","DPR, weekly and monthly MIS reports and KPI tracking for senior management."],["Project Coordination","Stakeholder coordination, minutes of meetings, action tracking and early escalation."]];
  $("about_l").innerHTML=`<div class="card" style="grid-column:1/-1">${(p.about||"").split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
  const gs=[...new Set(D.skills.map(s=>s.category||"Other"))];
@@ -128,16 +129,18 @@ function modal(h){$("mb").innerHTML=h;$("md").style.display="flex"}
 const close=()=>$("md").style.display="none";
 function form(t,id){
  const x=id?D[t].find(r=>r.id===id)||{}:{is_published:true};
+ const adj=t==="profiles"?(()=>{const a=pp(x.profile_image_url);return`<label>Photo adjust: zoom, left-right, up-down</label><div class="ph" style="margin:8px 0"><i><img id="pvi" src="${esc(ok(a.b))}" alt="" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i></div><input type="range" id="a_z" min="1" max="2.5" step="0.05" value="${a.z}"><input type="range" id="a_x" min="0" max="100" value="${a.x}"><input type="range" id="a_y" min="0" max="100" value="${a.y}">`})():"";
  modal(`<h3>${id?"Edit":"Add"} ${t}</h3>`+T[t].f.map(([k,l,ty])=>{const v=x[k];
   if(ty==="bool")return`<label><input type="checkbox" id="f_${k}" ${v?"checked":""}> ${l}</label>`;
   if(ty==="file")return`<label>${l}</label>${v?`<div class="m">Current: <a href="${esc(ok(v))}" target="_blank">open</a></div>`:""}<input type="file" id="f_${k}">`;
   if(ty==="area")return`<label>${l}</label><textarea rows="5" id="f_${k}">${esc(v||"")}</textarea>`;
-  return`<label>${l}</label><input id="f_${k}" ${ty==="number"?'type="number"':ty==="date"?'type="date"':""} value="${esc(ty==="arr"?(v||[]).join(", "):v??"")}">`}).join("")+`<div class="bar"><button id="sv" data-t="${t}" data-i="${id||""}">Save</button><button class="o" id="cn">Cancel</button></div>`)}
+  return`<label>${l}</label><input id="f_${k}" ${ty==="number"?'type="number"':ty==="date"?'type="date"':""} value="${esc(ty==="arr"?(v||[]).join(", "):v??"")}">`}).join("")+adj+`<div class="bar"><button id="sv" data-t="${t}" data-i="${id||""}">Save</button><button class="o" id="cn">Cancel</button></div>`)}
 async function up(file){const n=file.name.replace(/[^\w.\-]/g,"_"),path=`${Date.now()}-${n}`;const{error}=await db.storage.from(BK).upload(path,file,{contentType:file.type||undefined});if(error)throw error;return db.storage.from(BK).getPublicUrl(path).data.publicUrl}
 async function save(t,id){
  try{const o={};for(const[k,,ty]of T[t].f){const e=$("f_"+k);
   if(ty==="bool")o[k]=e.checked;else if(ty==="file"){if(e.files[0])o[k]=await up(e.files[0])}
   else{let v=e.value.trim();o[k]=v===""?null:ty==="number"?Number(v):ty==="arr"?v.split(",").map(s=>s.trim()).filter(Boolean):v}}
+  if(t==="profiles"&&$("a_z")){const cu=(D.profiles.find(r=>r.id===id)||{}).profile_image_url,bs=pp(o.profile_image_url||cu).b;if(bs)o.profile_image_url=bs+`#z=${$("a_z").value}&x=${$("a_x").value}&y=${$("a_y").value}`}
   for(const k of Object.keys(o))if(/_url$/.test(k)&&o[k]&&!/^https:\/\//.test(o[k]))throw Error("Links must start with https://");
   const q=id?db.from(t).update(o).eq("id",id):db.from(t).insert(o);const{error}=await q;if(error)throw error;close();await load()}
  catch(e){alert("Save failed: "+e.message)}}
@@ -155,6 +158,7 @@ async function chk(){const{data:{user}}=await db.auth.getUser();let a=false;
  admin=a;await load()}
 document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest(".card");document.querySelectorAll(".card[style*='--rx']").forEach(x=>{if(x!==c){x.style.removeProperty("--rx");x.style.removeProperty("--ry")}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(px*10)+"deg");c.style.setProperty("--rx",(-py*10)+"deg")});
 
+document.addEventListener("input",e=>{const i=e.target.id,v=$("pvi");if(!v)return;if(/^a_[zxy]$/.test(i)){v.style.transform=`scale(${$("a_z").value})`;v.style.objectPosition=`${$("a_x").value}% ${$("a_y").value}%`}else if(i==="f_profile_image_url"&&e.target.files[0])v.src=URL.createObjectURL(e.target.files[0])});
 const MQ=["Advanced Excel","Power BI","SQL","Python","MIS Reporting","KPI Tracking","Dashboards","Data Validation","Business Analysis","UAT Support","DPR","Process Mapping"];
 $("mq").innerHTML=[...MQ,...MQ].map(x=>`<span>${x}</span>`).join("");
 const W=["Data Analyst","Business Analyst","MIS Analyst","Project Coordinator"];let wi=0,ci=0,dl=false;
