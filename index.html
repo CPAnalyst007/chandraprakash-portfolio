@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chandraprakash Vaishnav | Data & Business Analyst</title>
 <meta name="description" content="Portfolio of Chandraprakash Vaishnav: Data Analyst, Business Analyst and MIS Analyst.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b18;--c:rgba(255,255,255,.055);--t:#eaf0ff;--m:#9aa9c9;--a:#7c9cff;--a2:#38e1ff;--a3:#b57cff;--s:rgba(124,156,255,.14);--l:rgba(255,255,255,.12);--g:linear-gradient(135deg,#6d8cff,#38e1ff 55%,#b57cff)}
 @media(prefers-color-scheme:light){:root{--bg:#eef2fb;--c:rgba(255,255,255,.7);--t:#15203a;--m:#5a6885;--a:#3558d6;--a2:#0891b2;--a3:#7c3aed;--s:rgba(53,88,214,.1);--l:rgba(30,50,110,.14);--g:linear-gradient(135deg,#3558d6,#0891b2 55%,#7c3aed)}}
@@ -41,7 +42,7 @@ button:hover,.b:hover{transform:translateY(-2px);box-shadow:0 10px 28px #6d8cff7
 .o{background:transparent;color:var(--a2);border-color:var(--a);box-shadow:none}.o:hover{background:var(--s)}
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bar button{padding:4px 12px;font-size:13px}
 .lv{height:6px;background:var(--s);border-radius:5px;margin-top:5px}.lv i{display:block;height:6px;background:var(--g);border-radius:5px;box-shadow:0 0 10px #38e1ff88}
-.pi{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.pi{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:10px;cursor:zoom-in;transition:.25s}.pi:hover{transform:scale(1.02)}.card p{margin:6px 0}
 #chips{margin-bottom:14px}
 #adm{position:fixed;bottom:12px;right:12px;left:12px;background:var(--c);backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:16px;padding:8px;z-index:20;display:none;text-align:center}
 #md{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:30;padding:20px}
@@ -50,11 +51,30 @@ label{display:block;font-weight:600;margin:10px 0 3px;font-size:14px}
 input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--l);border-radius:10px;background:var(--s);color:var(--t)}input[type=checkbox]{width:auto}
 footer{text-align:center;color:var(--m);padding:30px;font-size:13px}.dr{border-style:dashed;opacity:.65}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{font-family:"Inter","Segoe UI",Arial,sans-serif}h1,h2,h3,.role,nav a,button,.b{font-family:"Space Grotesk","Inter",sans-serif}
+#cv{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(124,156,255,.22),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+main{counter-reset:s}section h2:before{counter-increment:s;content:"0" counter(s) " /";display:block;font-size:12px;letter-spacing:4px;-webkit-text-fill-color:var(--m);margin-bottom:2px}
+h2{font-size:30px}
+.card{animation:none;opacity:0;translate:0 34px;transition:opacity .8s,translate .8s,transform .15s ease-out,box-shadow .3s,border-color .3s}.card.in{opacity:1;translate:0 0}
+.card:before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(135deg,#6d8cff88,transparent 40%,#38e1ff66);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero h1{font-size:clamp(36px,8vw,70px);line-height:1.05;text-shadow:0 0 60px #6d8cff55}
+.role{font-size:clamp(20px,3.4vw,28px);min-height:1.5em;color:var(--a2)}.cur{animation:bl 1s steps(1) infinite;color:var(--a3)}@keyframes bl{50%{opacity:0}}
+.sub{color:var(--m);letter-spacing:2px;font-size:13px;text-transform:uppercase;margin-top:4px}
+.mq{overflow:hidden;margin:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:12px;width:max-content;animation:mq 30s linear infinite}.mq span{padding:7px 18px;border:1px solid var(--l);border-radius:30px;background:var(--c);backdrop-filter:blur(8px);color:var(--m);font-weight:600;font-size:13px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cube{width:110px;height:110px}.cube b{font-size:17px;font-family:"Space Grotesk"}
+.cube b:nth-child(1){transform:translateZ(55px)}.cube b:nth-child(2){transform:rotateY(180deg) translateZ(55px)}.cube b:nth-child(3){transform:rotateY(90deg) translateZ(55px)}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(55px)}.cube b:nth-child(5){transform:rotateX(90deg) translateZ(55px)}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(55px)}
+.tag{transition:.25s}.tag:hover{background:var(--g);color:#fff;transform:translateY(-2px)}
 </style></head><body>
-<div class="bg"><i></i><i></i><i></i></div>
-<header><div class="w"><nav><a href="#top">Home</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav></div></header>
+<canvas id="cv"></canvas><div class="glow" id="gl"></div><div class="bg"><i></i><i></i><i></i></div>
+<header><div class="w"><nav><a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav></div></header>
 <main class="w">
 <div class="stage"><div class="cube"><b>SQL</b><b>Excel</b><b>Power BI</b><b>Python</b><b>MIS</b><b>KPI</b></div><div class="hero" id="top"></div></div>
+<div class="mq"><div id="mq"></div></div>
+<section id="about"><h2>About Me</h2><div class="g" id="about_l"></div></section>
 <section id="skills"><h2>Skills</h2><div id="skills_l"></div></section>
 <section id="experience"><h2>Experience</h2><div class="g" id="experience_l"></div></section>
 <section id="projects"><h2>Projects and Work Samples</h2><div id="chips"></div><div class="g" id="projects_l"></div></section>
@@ -76,8 +96,8 @@ profiles:{f:[["full_name","Full name"],["professional_title","Professional title
 skills:{f:[["name","Skill"],["category","Category (e.g. Excel, BI, SQL)"],["proficiency","Level 1 to 5","number"],...P]},
 experience:{f:[["designation","Designation"],["company","Company"],["location","Location"],["employment_type","Type (Full-time, Intern...)"],["start_date","Start date","date"],["end_date","End date","date"],["is_current","Currently working here","bool"],["description","Work details (one point per line)","area"],...P]},
 education:{f:[["degree","Degree"],["institution","Institution"],["field_of_study","Field of study"],["start_year","Start year","number"],["end_year","End year","number"],["description","Details","area"],...P]},
-projects:{f:[["title","Project title"],["category","Category (Excel, Power BI, SQL, Python...)"],["description","Description","area"],["technologies","Tools (comma separated)","arr"],["project_url","Dashboard / project link"],["github_url","GitHub link"],["file_url","Work file (Excel, PDF, CSV, ZIP)","file"],["image_url","Screenshot","file"],...P]},
-certifications:{f:[["name","Certificate name"],["issuing_organization","Issued by"],["issue_date","Issue date","date"],["credential_url","Certificate link"],["description","Details","area"],...P]}};
+projects:{f:[["title","Project title"],["category","Category (Excel, Power BI, SQL, Python...)"],["description","Short description","area"],["problem","Problem solved","area"],["result","Result / impact (real numbers only)","area"],["technologies","Tools (comma separated)","arr"],["project_url","Dashboard / project link"],["github_url","GitHub link"],["file_url","Work file (Excel, PDF, CSV, ZIP)","file"],["image_url","Screenshot","file"],...P]},
+certifications:{f:[["name","Certificate name"],["issuing_organization","Issued by"],["issue_date","Issue date","date"],["credential_url","Certificate link"],["image_url","Certificate image / photo","file"],["description","Details","area"],...P]}};
 let D={},admin=false,cat="All";
 const ord=(t,q)=>q.order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false});
 async function load(){
@@ -89,19 +109,21 @@ const add=t=>admin?`<button data-e="${t}">+ Add</button>`:"";
 const mon=d=>d?new Date(d).toLocaleDateString("en",{month:"short",year:"numeric"}):"";
 function render(){
  const p=D.profiles[0]||{};
- $("top").innerHTML=`${p.profile_image_url?`<img class="ph" src="${esc(ok(p.profile_image_url))}" alt="">`:""}<h1>${esc(p.full_name||"Chandraprakash Vaishnav")}</h1><div class="role">${esc(p.professional_title||"Data Analyst | Business Analyst | MIS")}</div><p>${esc(p.about||"")}</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#contact">Contact Me</a>${admin?`<div class="bar" style="justify-content:center"><button data-e="profiles" data-i="${p.id||""}">Edit profile and resume</button></div>`:""}`;
+ $("top").innerHTML=`${p.profile_image_url?`<img class="ph" src="${esc(ok(p.profile_image_url))}" alt="">`:""}<h1>${esc(p.full_name||"Chandraprakash Vaishnav")}</h1><div class="role"><span id="ty"></span><span class="cur">|</span></div><div class="sub">${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}</div><p>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#contact">Contact Me</a>${admin?`<div class="bar" style="justify-content:center"><button data-e="profiles" data-i="${p.id||""}">Edit profile and resume</button></div>`:""}`;
+ const FA=[["Data Analyst","Excel, SQL, Python and Power BI: cleaning, analysing and visualising data to find trends and gaps."],["Business Analyst","Requirement gathering, process mapping, user stories, documentation and UAT support."],["MIS Analyst","DPR, weekly and monthly MIS reports and KPI tracking for senior management."],["Project Coordination","Stakeholder coordination, minutes of meetings, action tracking and early escalation."]];
+ $("about_l").innerHTML=`<div class="card" style="grid-column:1/-1">${(p.about||"").split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
  const gs=[...new Set(D.skills.map(s=>s.category||"Other"))];
  $("skills_l").innerHTML=add("skills")+`<div class="g">`+gs.map(c=>`<div class="card"><h3>${esc(c)}</h3>${D.skills.filter(s=>(s.category||"Other")===c).map(s=>`<div class="${dr(s)}"><span class="tag">${esc(s.name)}</span>${s.proficiency?`<div class="lv"><i style="width:${Math.min(5,s.proficiency)*20}%"></i></div>`:""}${ctl("skills",s)}</div>`).join("")}</div>`).join("")+`</div>`;
  $("experience_l").innerHTML=D.experience.map(x=>`<div class="card${dr(x)}"><div class="m">${mon(x.start_date)} - ${x.is_current?"Present":mon(x.end_date)}</div><h3>${esc(x.designation)}</h3><b>${esc(x.company)}</b><div class="m">${esc([x.location,x.employment_type].filter(Boolean).join(" | "))}</div><p>${esc(x.description||"").replace(/\n/g,"<br>")}</p>${ctl("experience",x)}</div>`).join("")+add("experience");
  const cs=["All",...new Set(D.projects.map(x=>x.category).filter(Boolean))];if(!cs.includes(cat))cat="All";
  $("chips").innerHTML=cs.length>2?cs.map(c=>`<button class="${c===cat?"":"o"}" data-c="${esc(c)}">${esc(c)}</button>`).join(""):"";
- $("projects_l").innerHTML=D.projects.filter(x=>cat==="All"||x.category===cat).map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.title)}</h3><p class="m">${esc(x.description||"")}</p>${(x.technologies||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="bar">${ok(x.project_url)?`<a class="b o" href="${esc(x.project_url)}" target="_blank" rel="noopener">View</a>`:""}${ok(x.file_url)?`<a class="b" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>Download file</a>`:""}${ok(x.github_url)?`<a class="b o" href="${esc(x.github_url)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>${ctl("projects",x)}</div>`).join("")+add("projects");
+ $("projects_l").innerHTML=D.projects.filter(x=>cat==="All"||x.category===cat).map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.title)}</h3><p class="m">${esc(x.description||"")}</p>${x.problem?`<p><b>Problem:</b> ${esc(x.problem)}</p>`:""}${x.result?`<p><b>Result:</b> ${esc(x.result)}</p>`:""}${(x.technologies||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="bar">${ok(x.project_url)?`<a class="b o" href="${esc(x.project_url)}" target="_blank" rel="noopener">View</a>`:""}${ok(x.file_url)?`<a class="b" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>Download file</a>`:""}${ok(x.github_url)?`<a class="b o" href="${esc(x.github_url)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>${ctl("projects",x)}</div>`).join("")+add("projects");
  $("education_l").innerHTML=D.education.map(x=>`<div class="card${dr(x)}"><div class="m">${x.start_year||""} - ${x.end_year||""}</div><h3>${esc(x.degree)}</h3><b>${esc(x.institution)}</b><div class="m">${esc(x.field_of_study||"")}</div><p>${esc(x.description||"")}</p>${ctl("education",x)}</div>`).join("")+add("education");
- $("certifications_l").innerHTML=D.certifications.map(x=>`<div class="card${dr(x)}"><h3>${esc(x.name)}</h3><div class="m">${esc(x.issuing_organization||"")} ${x.issue_date?"| "+mon(x.issue_date):""}</div>${ok(x.credential_url)?`<a href="${esc(x.credential_url)}" target="_blank" rel="noopener">View certificate</a>`:""}${ctl("certifications",x)}</div>`).join("")+add("certifications");
+ $("certifications_l").innerHTML=D.certifications.map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.name)}</h3><div class="m">${esc(x.issuing_organization||"")} ${x.issue_date?"| "+mon(x.issue_date):""}</div>${ok(x.credential_url)?`<a href="${esc(x.credential_url)}" target="_blank" rel="noopener">View certificate</a>`:""}${ctl("certifications",x)}</div>`).join("")+add("certifications");
  const L=(u,n)=>ok(u)?`<br>${n}: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://",""))}</a>`:"";
  $("ct").innerHTML=`${p.email?`Email: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}${p.phone?`<br>Phone: ${esc(p.phone)}`:""}${p.location?`<br>Location: ${esc(p.location)}`:""}${L(p.linkedin_url,"LinkedIn")}${L(p.github_url,"GitHub")}${L(p.portfolio_url,"Portfolio")}`;
  $("adm").style.display=admin?"block":"none";$("adm").innerHTML=`<b>Admin mode</b> <button class="o" id="out">Logout</button> <span class="m">Faded cards are hidden from visitors.</span>`;
- $("lg").textContent=admin?"":"Admin"}
+ $("lg").textContent=admin?"":"Admin";rv()}
 function modal(h){$("mb").innerHTML=h;$("md").style.display="flex"}
 const close=()=>$("md").style.display="none";
 function form(t,id){
@@ -119,7 +141,8 @@ async function save(t,id){
   for(const k of Object.keys(o))if(/_url$/.test(k)&&o[k]&&!/^https:\/\//.test(o[k]))throw Error("Links must start with https://");
   const q=id?db.from(t).update(o).eq("id",id):db.from(t).insert(o);const{error}=await q;if(error)throw error;close();await load()}
  catch(e){alert("Save failed: "+e.message)}}
-document.addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;
+document.addEventListener("click",async e=>{const im=e.target.closest("img.pi");if(im){modal(`<img style="width:100%;border-radius:10px" src="${esc(im.src)}" alt=""><div class="bar"><button class="o" id="cn">Close</button></div>`);return}
+ const b=e.target.closest("button,a");if(!b)return;
  if(b.dataset.e)form(b.dataset.e,b.dataset.i);
  else if(b.dataset.d){if(confirm("Delete permanently?")){const{error}=await db.from(b.dataset.d).delete().eq("id",b.dataset.i);if(error)alert(error.message);else load()}}
  else if(b.dataset.c){cat=b.dataset.c;render()}
@@ -131,5 +154,20 @@ async function chk(){const{data:{user}}=await db.auth.getUser();let a=false;
  if(user){const r=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();a=!!r.data;if(!a){await db.auth.signOut();alert("This account is not an admin.")}}
  admin=a;await load()}
 document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest(".card");document.querySelectorAll(".card[style*='--rx']").forEach(x=>{if(x!==c){x.style.removeProperty("--rx");x.style.removeProperty("--ry")}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(px*10)+"deg");c.style.setProperty("--rx",(-py*10)+"deg")});
+
+const MQ=["Advanced Excel","Power BI","SQL","Python","MIS Reporting","KPI Tracking","Dashboards","Data Validation","Business Analysis","UAT Support","DPR","Process Mapping"];
+$("mq").innerHTML=[...MQ,...MQ].map(x=>`<span>${x}</span>`).join("");
+const W=["Data Analyst","Business Analyst","MIS Analyst","Project Coordinator"];let wi=0,ci=0,dl=false;
+setInterval(()=>{const e=$("ty");if(!e)return;const w=W[wi];ci+=dl?-1:1;e.textContent=w.slice(0,ci);if(!dl&&ci>w.length+8)dl=true;if(dl&&ci<=0){dl=false;wi=(wi+1)%W.length}},95);
+function rv(){const c=[...document.querySelectorAll(".card:not(.in)")];if(!("IntersectionObserver"in window)){c.forEach(x=>x.classList.add("in"));return}
+ window._io=window._io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");window._io.unobserve(e.target)}}),{threshold:.08});c.forEach(x=>window._io.observe(x))}
+document.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){const g=$("gl");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"}});
+(function(){const cv=$("cv"),x=cv.getContext&&cv.getContext("2d");if(!x||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let w,h,P=[];const N=innerWidth<700?28:60;
+ function s(){w=cv.width=innerWidth;h=cv.height=innerHeight}s();addEventListener("resize",s);
+ for(let i=0;i<N;i++)P.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});
+ (function f(){x.clearRect(0,0,w,h);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.fillStyle="rgba(130,170,255,.8)";x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=dx*dx+dy*dy;if(d<14000){x.strokeStyle=`rgba(110,150,255,${.22*(1-d/14000)})`;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+ requestAnimationFrame(f)})()})();
 $("yr").textContent=new Date().getFullYear();chk();
 </script></body></html>
