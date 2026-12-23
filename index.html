@@ -1,64 +1,141 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chandraprakash Vaishnav | Data & Business Analyst</title>
+<meta name="description" content="Portfolio of Chandraprakash Vaishnav: Data Analyst, Business Analyst and MIS Analyst.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1e7;--fg:#1d232b;--card:#fff;--mut:#69707a;--acc:#d9622b}
-.dark{--bg:#1c2229;--fg:#f1ede4;--card:#283039;--mut:#a3abb5}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;line-height:1.6;transition:.4s}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:18px;align-items:center;padding:14px 6vw;font-size:14px}
-a{color:inherit;text-decoration:none}nav button{margin-left:auto}
-button,.btn{font:inherit;cursor:pointer;border:1px solid var(--fg);background:none;color:var(--fg);border-radius:99px;padding:8px 18px;display:inline-block}
-.solid{background:var(--fg);color:var(--bg)}
-section{padding:70px 6vw;max-width:1100px;margin:auto}
-h1{font-size:clamp(38px,8vw,78px);line-height:1.1}h2{font-size:clamp(28px,5vw,44px);margin-bottom:28px}
-.hero{min-height:88vh;display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:30px}
-.flip{display:inline-block;background:var(--card);color:var(--fg);font-size:clamp(24px,5vw,42px);font-weight:700;padding:12px 24px;border-radius:12px;border-top:8px dotted var(--mut);box-shadow:0 8px 24px #0003;margin:12px 0 26px;transition:transform .3s}
-.photo{width:min(300px,70vw);aspect-ratio:4/5;border-radius:160px 160px 20px 20px;background:var(--acc);display:grid;place-items:center;font-size:90px;font-weight:800;color:#fff;overflow:hidden;position:relative}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px}
-.door{perspective:800px;aspect-ratio:1/2;max-height:340px;background:#0b0e12;border-radius:99px 99px 4px 4px;cursor:pointer;border:0;padding:0;width:100%}
-.leaf{height:100%;border-radius:inherit;background:var(--c);transform-origin:left;transition:transform .6s;display:grid;place-items:center;position:relative}
-.leaf::after{content:"";position:absolute;right:14px;top:55%;width:14px;height:14px;border-radius:50%;background:#f3c64b}
-.leaf span{background:#f3c64b;color:#222;font-weight:700;padding:4px 10px;border-radius:4px;font-size:14px}
-.door:hover .leaf{transform:rotateY(-25deg)}.door.open .leaf{transform:rotateY(-100deg)}
-.panel{display:none;background:var(--card);border-radius:18px;padding:28px;margin-top:30px}.panel.show{display:block;animation:up .5s}
-@keyframes up{from{opacity:0;transform:translateY(30px)}}
-.chips span{display:inline-block;border:1px solid var(--mut);border-radius:99px;padding:5px 14px;margin:4px}
-.time{display:grid;grid-template-columns:1fr 1.4fr;gap:30px}
-#year{position:sticky;top:120px;height:max-content;font-size:clamp(44px,11vw,120px);font-weight:800;color:var(--acc)}
-.job{border-left:2px solid var(--mut);padding:0 0 90px 24px;opacity:.3;transition:.4s}.job.on{opacity:1}
-small{color:var(--mut)}
-@media(max-width:600px){.doors{grid-template-columns:repeat(3,1fr);gap:10px}.door .leaf span{font-size:11px;padding:3px 5px}.photo{width:180px}.hero{padding-top:24px}nav a:not(:first-child){display:none}.time{grid-template-columns:1fr}#year{top:52px;background:var(--bg);z-index:2}}
+:root{--bg:#f6f1e7;--t:#1d232b;--c:#fff;--m:#69707a;--a:#c2541f;--l:#1d232b22;--s:#1d232b0d}
+.dark{--bg:#1c2229;--t:#f1ede4;--c:#283039;--m:#a3abb5;--a:#f0894f;--l:#ffffff22;--s:#ffffff12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Inter",system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;line-height:1.2}a{color:var(--a)}.w{max-width:1040px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:9;background:var(--bg)}
+nav{display:flex;gap:18px;align-items:center;padding:10px 0;white-space:nowrap;overflow-x:auto}nav a{color:var(--t);text-decoration:none;font-weight:600;font-size:13px}#th{margin-left:auto}
+section{padding:44px 0}h2{font-size:clamp(28px,6vw,44px);margin:0 0 22px}
+.hero{display:flex;flex-wrap:wrap-reverse;justify-content:space-between;align-items:center;gap:26px;padding:28px 0 44px;min-height:82vh}
+.hero>div:first-child{flex:1 1 300px}.hero h1{font-size:clamp(34px,8vw,68px);margin:6px 0}.hero p{color:var(--m)}
+.flip{display:inline-block;background:var(--c);font:700 clamp(22px,5vw,38px) "Space Grotesk",sans-serif;padding:10px 22px;margin:6px 0 10px;border-radius:12px;border-top:8px dotted var(--m);box-shadow:0 8px 24px #0003;transition:transform .3s}
+.photo{flex:0 0 auto;margin:auto}.photo .ph{width:min(280px,58vw);aspect-ratio:4/5;border-radius:200px 200px 20px 20px;background:var(--a);overflow:hidden}
+.ph{width:140px;height:175px;border-radius:90px 90px 14px 14px;overflow:hidden;background:var(--a);margin:auto}.ph i{display:block;width:100%;height:100%;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.door{perspective:800px;aspect-ratio:1/2.1;max-height:340px;width:100%;padding:0;margin:0;border:0;border-radius:99px 99px 4px 4px;background:#0b0e12}
+.leaf{display:grid;place-items:center;height:100%;border-radius:inherit;background:var(--k);transform-origin:left;transition:transform .6s;position:relative}
+.leaf:after{content:"";position:absolute;right:8px;top:60%;width:9px;height:9px;border-radius:50%;background:#f3c64b}
+.leaf span{background:#f3c64b;color:#222;font-weight:700;font-size:clamp(10px,2.4vw,15px);padding:3px 6px;border-radius:4px}
+.door:hover .leaf{transform:rotateY(-20deg)}.door.open .leaf{transform:rotateY(-105deg)}
+.panel{display:none;padding:28px 0 0}.panel.show{display:block;animation:up .5s}@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:8px 0}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:20px;box-shadow:0 8px 24px #0000001a}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:6px 0}.m{color:var(--m)}
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+#year{position:sticky;top:90px;height:max-content;font:800 clamp(44px,11vw,120px) "Space Grotesk",sans-serif;color:var(--a)}
+.job{margin-bottom:60px;opacity:.35;transition:.4s}.job.on{opacity:1}
+.tag{display:inline-block;border:1px solid var(--l);background:var(--s);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:600;margin:4px 5px 0 0}
+button,.b{font:inherit;font-weight:600;border:1px solid var(--t);background:var(--t);color:var(--bg);border-radius:30px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-block;margin:4px 5px 0 0}
+.o{background:transparent;color:var(--t)}.bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.bar button{padding:4px 12px;font-size:13px}
+.lv{height:6px;background:var(--s);border-radius:5px;margin-top:5px}.lv i{display:block;height:6px;background:var(--a);border-radius:5px}
+.pi{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:10px;cursor:zoom-in}#chips{margin-bottom:14px}
+#adm{position:fixed;bottom:12px;left:12px;right:12px;background:var(--c);border:1px solid var(--l);border-radius:16px;padding:8px;z-index:20;display:none;text-align:center}
+#md{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:30;padding:20px}
+#md>div{background:var(--bg);border-radius:18px;padding:22px;width:100%;max-width:520px}
+label{display:block;font-weight:600;margin:10px 0 3px;font-size:14px}input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--l);border-radius:10px;background:var(--s);color:var(--t)}input[type=checkbox]{width:auto}
+footer{text-align:center;color:var(--m);padding:30px 18px 90px;font-size:13px}.dr{border:1px dashed var(--m)}
+@media(max-width:600px){.time{grid-template-columns:1fr}#year{top:52px;background:var(--bg);z-index:2}}
 </style></head><body>
-<nav><a href="#top"><b>CPV</b></a><a href="#work">Work</a><a href="#story">My story</a><a href="#contact">Contact</a><button id="mode" aria-label="Theme badlo">◐</button></nav>
-<section class="hero" id="top">
-<div><small>● Open to full-time roles</small><h1>Hi, I'm<br>Chandraprakash.</h1><h1 style="color:var(--mut)">I am a</h1>
-<div class="flip" id="role">Data Analyst</div><br><a class="btn solid" href="#work">See my work</a> <a class="btn" href="#contact">Contact me</a></div>
-<div class="photo">CV<img src="photo.jpg" alt="Chandraprakash Vaishnav" onerror="this.remove()"></div>
-</section>
-<section id="work"><h2>Open a door</h2>
-<div class="doors">
-<button class="door" style="--c:#2f6fc4" data-p="skills"><div class="leaf"><span>Skills</span></div></button>
-<button class="door" style="--c:#6d6585" data-p="projects"><div class="leaf"><span>Projects</span></div></button>
-<button class="door" style="--c:#5f9e6e" data-p="edu"><div class="leaf"><span>Education</span></div></button>
-</div>
-<div class="panel" id="skills"><h3>Skills</h3><div class="chips"><span>Data Analysis</span><span>MIS Reporting</span><span>Business Analysis</span><span>Statistics</span><span>HR Operations</span><span>Teaching</span></div></div>
-<div class="panel" id="projects"><h3>Projects</h3><p>Work samples coming soon.</p></div>
-<div class="panel" id="edu"><h3>B.Sc. Mathematics &amp; Statistics</h3><p>Dr. Harisingh Gour Vishwavidyalaya, Sagar · 2022–2025</p></div>
-</section>
-<section id="story"><h2>Let's go back in time.</h2><div class="time"><div id="year">2026</div><div>
-<div class="job" data-y="2026"><small>Jul 2026 – Present</small><h3>Project Executive (IIT-JEE/NEET programs)</h3><p>Ex Navodayan Foundation, CoE EMRS Kherwara</p></div>
-<div class="job" data-y="2025"><small>Nov 2025 – Jul 2026</small><h3>HR Trainee</h3><p>NR Switch-N-Radio Services Pvt. Ltd., Kota</p></div>
-<div class="job" data-y="2025"><small>Jul – Oct 2025</small><h3>Business Analyst Intern</h3><p>SaralTech</p></div>
-</div></div></section>
-<section id="contact"><h2>Have a role in mind?<br><span style="color:var(--mut)">Let's talk.</span></h2><a class="btn solid" href="mailto:cpanalyst007@gmail.com">cpanalyst007@gmail.com</a></section>
+<header><div class="w"><nav><a href="#top">Home</a><a href="#work">Work</a><a href="#experience">My story</a><a href="#about">About</a><a href="#contact">Contact</a><button class="o" id="th" aria-label="Change theme">&#9680;</button></nav></div></header>
+<main class="w">
+<div class="hero" id="top"></div>
+<section id="work"><h2>Magic happens behind the doors</h2><div class="doors"><button class="door" style="--k:#2f6fc4" data-p="skills"><div class="leaf"><span>Skills</span></div></button><button class="door" style="--k:#6d6585" data-p="projects"><div class="leaf"><span>Projects</span></div></button><button class="door" style="--k:#5f9e6e" data-p="education"><div class="leaf"><span>Study</span></div></button><button class="door" style="--k:#d9822b" data-p="certifications"><div class="leaf"><span>Awards</span></div></button></div>
+<div class="panel" id="skills"><h2>Skills</h2><div id="skills_l"></div></div>
+<div class="panel" id="projects"><h2>Projects and Work Samples</h2><div id="chips"></div><div class="g" id="projects_l"></div></div>
+<div class="panel" id="education"><h2>Education</h2><div class="g" id="education_l"></div></div>
+<div class="panel" id="certifications"><h2>Certifications</h2><div class="g" id="certifications_l"></div></div></section>
+<section id="experience"><h2>Let's go back in time.</h2><div class="time"><div id="year"></div><div id="experience_l"></div></div></section>
+<section id="about"><h2>About Me</h2><div class="g" id="about_l"></div></section>
+<section id="contact"><h2>Have a role in mind?<br><span class="m">Let's talk.</span></h2><div class="card" id="ct"></div></section>
+</main>
+<footer>&copy; <span id="yr"></span> Chandraprakash Vaishnav &middot; <a href="#" id="lg">Admin</a></footer>
+<div id="adm"></div><div id="md"><div id="mb"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$('#mode').onclick=()=>document.body.classList.toggle('dark');
-const roles=['Data Analyst','Business Analyst','MIS Analyst'];let i=0;
-setInterval(()=>{const r=$('#role');r.style.transform='rotateX(90deg)';setTimeout(()=>{r.textContent=roles[++i%3];r.style.transform=''},300)},2200);
-$$('.door').forEach(d=>d.onclick=()=>{$$('.door').forEach(x=>x.classList.toggle('open',x===d));$$('.panel').forEach(p=>p.classList.remove('show'));setTimeout(()=>{const p=document.getElementById(d.dataset.p);p.classList.add('show');p.scrollIntoView({block:'nearest'})},500)});
-const o=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);if(e.isIntersecting)$('#year').textContent=e.target.dataset.y}),{rootMargin:'-30% 0px -40% 0px'});
-$$('.job').forEach(j=>o.observe(j));
+const URL_="https://gcmujojmxaxdduhuxnbw.supabase.co",KEY="sb_publishable_gt_jXHlcA9iErLy5JGdK8A_t8YkZnb_",BK="portfolio";
+const db=supabase.createClient(URL_,KEY);
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pp=u=>{const[b,h=""]=String(u||"").split("#"),q=new URLSearchParams(h);return{b,z:+q.get("z")||1,x:q.has("x")?+q.get("x"):50,y:q.has("y")?+q.get("y"):50}};
+const ok=u=>/^https:\/\//.test(u||"")?u:"";
+const P=[["is_published","Show on website","bool"],["sort_order","Order (1 = first)","number"]];
+const T={
+profiles:{f:[["full_name","Full name"],["professional_title","Professional title"],["about","About me","area"],["email","Email"],["phone","Phone"],["location","Location"],["linkedin_url","LinkedIn link"],["github_url","GitHub link"],["portfolio_url","Portfolio link"],["resume_url","Resume (PDF)","file"],["profile_image_url","Profile photo","file"],["is_published","Show on website","bool"]]},
+skills:{f:[["name","Skill"],["category","Category (e.g. Excel, BI, SQL)"],["proficiency","Level 1 to 5","number"],...P]},
+experience:{f:[["designation","Designation"],["company","Company"],["location","Location"],["employment_type","Type (Full-time, Intern...)"],["start_date","Start date","date"],["end_date","End date","date"],["is_current","Currently working here","bool"],["description","Work details (one point per line)","area"],...P]},
+education:{f:[["degree","Degree"],["institution","Institution"],["field_of_study","Field of study"],["start_year","Start year","number"],["end_year","End year","number"],["description","Details","area"],...P]},
+projects:{f:[["title","Project title"],["category","Category (Excel, Power BI, SQL, Python...)"],["description","Short description","area"],["problem","Problem solved","area"],["result","Result / impact (real numbers only)","area"],["technologies","Tools (comma separated)","arr"],["project_url","Dashboard / project link"],["github_url","GitHub link"],["file_url","Work file (Excel, PDF, CSV, ZIP)","file"],["image_url","Screenshot","file"],...P]},
+certifications:{f:[["name","Certificate name"],["issuing_organization","Issued by"],["issue_date","Issue date","date"],["credential_url","Certificate link"],["image_url","Certificate image / photo","file"],["description","Details","area"],...P]}};
+let D={},admin=false,cat="All";
+const ord=(t,q)=>q.order("sort_order",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false});
+async function load(){
+ const r=await Promise.all(Object.keys(T).map(t=>t==="profiles"?db.from(t).select("*").limit(1):ord(t,db.from(t).select("*"))));
+ Object.keys(T).forEach((t,i)=>{if(r[i].error)console.error(t,r[i].error);D[t]=r[i].data||[]});render()}
+const ctl=(t,x)=>admin?`<div class="bar"><button class="o" data-e="${t}" data-i="${x.id}">Edit</button><button class="o" data-d="${t}" data-i="${x.id}">Delete</button></div>`:"";
+const dr=x=>x.is_published===false?" dr":"";
+const add=t=>admin?`<button data-e="${t}">+ Add</button>`:"";
+const mon=d=>d?new Date(d).toLocaleDateString("en",{month:"short",year:"numeric"}):"";
+function render(){
+ const p=D.profiles[0]||{};
+ const a=pp(p.profile_image_url),nm=p.full_name||"Chandraprakash Vaishnav";
+ $("top").innerHTML=`<div><div class="m">&#9679; Open to opportunities</div><h1>Hi, I'm ${esc(nm.split(" ")[0])}.<br><span class="m">I am a</span></h1><div class="flip" id="ty">${W[wi]}</div><p><b>${esc(nm)}</b><br>${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}<br>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#work">See my work</a>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Edit profile, photo and resume</button></div>`:""}</div><div class="photo"><div class="ph">${p.profile_image_url?`<i><img src="${esc(ok(a.b))}" alt="${esc(nm)}" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i>`:""}</div></div>`;
+ const FA=[["Data Analyst","Excel, SQL, Python and Power BI: cleaning, analysing and visualising data to find trends and gaps."],["Business Analyst","Requirement gathering, process mapping, user stories, documentation and UAT support."],["MIS Analyst","DPR, weekly and monthly MIS reports and KPI tracking for senior management."],["Project Coordination","Stakeholder coordination, minutes of meetings, action tracking and early escalation."]];
+ $("about_l").innerHTML=`<div class="card" style="grid-column:1/-1">${(p.about||"").split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
+ const gs=[...new Set(D.skills.map(s=>s.category||"Other"))];
+ $("skills_l").innerHTML=add("skills")+`<div class="g">`+gs.map(c=>`<div class="card"><h3>${esc(c)}</h3>${D.skills.filter(s=>(s.category||"Other")===c).map(s=>`<div class="${dr(s)}"><span class="tag">${esc(s.name)}</span>${s.proficiency?`<div class="lv"><i style="width:${Math.min(5,s.proficiency)*20}%"></i></div>`:""}${ctl("skills",s)}</div>`).join("")}</div>`).join("")+`</div>`;
+ $("experience_l").innerHTML=D.experience.map(x=>`<div class="card job${dr(x)}" data-y="${esc((x.start_date||"").slice(0,4))}"><div class="m">${mon(x.start_date)} - ${x.is_current?"Present":mon(x.end_date)}</div><h3>${esc(x.designation)}</h3><b>${esc(x.company)}</b><div class="m">${esc([x.location,x.employment_type].filter(Boolean).join(" | "))}</div><p>${esc(x.description||"").replace(/\n/g,"<br>")}</p>${ctl("experience",x)}</div>`).join("")+add("experience");
+ const cs=["All",...new Set(D.projects.map(x=>x.category).filter(Boolean))];if(!cs.includes(cat))cat="All";
+ $("chips").innerHTML=cs.length>2?cs.map(c=>`<button class="${c===cat?"":"o"}" data-c="${esc(c)}">${esc(c)}</button>`).join(""):"";
+ $("projects_l").innerHTML=D.projects.filter(x=>cat==="All"||x.category===cat).map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.title)}</h3><p class="m">${esc(x.description||"")}</p>${x.problem?`<p><b>Problem:</b> ${esc(x.problem)}</p>`:""}${x.result?`<p><b>Result:</b> ${esc(x.result)}</p>`:""}${(x.technologies||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="bar">${ok(x.project_url)?`<a class="b o" href="${esc(x.project_url)}" target="_blank" rel="noopener">View</a>`:""}${ok(x.file_url)?`<a class="b" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>Download file</a>`:""}${ok(x.github_url)?`<a class="b o" href="${esc(x.github_url)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>${ctl("projects",x)}</div>`).join("")+add("projects");
+ $("education_l").innerHTML=D.education.map(x=>`<div class="card${dr(x)}"><div class="m">${x.start_year||""} - ${x.end_year||""}</div><h3>${esc(x.degree)}</h3><b>${esc(x.institution)}</b><div class="m">${esc(x.field_of_study||"")}</div><p>${esc(x.description||"")}</p>${ctl("education",x)}</div>`).join("")+add("education");
+ $("certifications_l").innerHTML=D.certifications.map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.name)}</h3><div class="m">${esc(x.issuing_organization||"")} ${x.issue_date?"| "+mon(x.issue_date):""}</div>${ok(x.credential_url)?`<a href="${esc(x.credential_url)}" target="_blank" rel="noopener">View certificate</a>`:""}${ctl("certifications",x)}</div>`).join("")+add("certifications");
+ const L=(u,n)=>ok(u)?`<br>${n}: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://",""))}</a>`:"";
+ $("ct").innerHTML=`${p.email?`Email: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}${p.phone?`<br>Phone: ${esc(p.phone)}`:""}${p.location?`<br>Location: ${esc(p.location)}`:""}${L(p.linkedin_url,"LinkedIn")}${L(p.github_url,"GitHub")}${L(p.portfolio_url,"Portfolio")}`;
+ $("adm").style.display=admin?"block":"none";$("adm").innerHTML=`<b>Admin mode</b> <button class="o" id="out">Logout</button> <span class="m">Faded cards are hidden from visitors.</span>`;
+ $("lg").textContent=admin?"":"Admin";document.querySelectorAll(".panel").forEach(e=>{if(admin)e.classList.add("show")});story()}
+function modal(h){$("mb").innerHTML=h;$("md").style.display="flex"}
+const close=()=>$("md").style.display="none";
+function form(t,id){
+ const x=id?D[t].find(r=>r.id===id)||{}:{is_published:true};
+ const adj=t==="profiles"?(()=>{const a=pp(x.profile_image_url);return`<label>Photo adjust: zoom, left-right, up-down</label><div class="ph" style="margin:8px 0"><i><img id="pvi" src="${esc(ok(a.b))}" alt="" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i></div><input type="range" id="a_z" min="1" max="2.5" step="0.05" value="${a.z}"><input type="range" id="a_x" min="0" max="100" value="${a.x}"><input type="range" id="a_y" min="0" max="100" value="${a.y}">`})():"";
+ modal(`<h3>${id?"Edit":"Add"} ${t}</h3>`+T[t].f.map(([k,l,ty])=>{const v=x[k];
+  if(ty==="bool")return`<label><input type="checkbox" id="f_${k}" ${v?"checked":""}> ${l}</label>`;
+  if(ty==="file")return`<label>${l}</label>${v?`<div class="m">Current: <a href="${esc(ok(v))}" target="_blank">open</a></div>`:""}<input type="file" id="f_${k}">`;
+  if(ty==="area")return`<label>${l}</label><textarea rows="5" id="f_${k}">${esc(v||"")}</textarea>`;
+  return`<label>${l}</label><input id="f_${k}" ${ty==="number"?'type="number"':ty==="date"?'type="date"':""} value="${esc(ty==="arr"?(v||[]).join(", "):v??"")}">`}).join("")+adj+`<div class="bar"><button id="sv" data-t="${t}" data-i="${id||""}">Save</button><button class="o" id="cn">Cancel</button></div>`)}
+async function up(file){const n=file.name.replace(/[^\w.\-]/g,"_"),path=`${Date.now()}-${n}`;const{error}=await db.storage.from(BK).upload(path,file,{contentType:file.type||undefined});if(error)throw error;return db.storage.from(BK).getPublicUrl(path).data.publicUrl}
+async function save(t,id){
+ try{const o={};for(const[k,,ty]of T[t].f){const e=$("f_"+k);
+  if(ty==="bool")o[k]=e.checked;else if(ty==="file"){if(e.files[0])o[k]=await up(e.files[0])}
+  else{let v=e.value.trim();o[k]=v===""?null:ty==="number"?Number(v):ty==="arr"?v.split(",").map(s=>s.trim()).filter(Boolean):v}}
+  if(t==="profiles"&&$("a_z")){const cu=(D.profiles.find(r=>r.id===id)||{}).profile_image_url,bs=pp(o.profile_image_url||cu).b;if(bs)o.profile_image_url=bs+`#z=${$("a_z").value}&x=${$("a_x").value}&y=${$("a_y").value}`}
+  for(const k of Object.keys(o))if(/_url$/.test(k)&&o[k]&&!/^https:\/\//.test(o[k]))throw Error("Links must start with https://");
+  const q=id?db.from(t).update(o).eq("id",id):db.from(t).insert(o);const{error}=await q;if(error)throw error;close();await load()}
+ catch(e){alert("Save failed: "+e.message)}}
+document.addEventListener("click",async e=>{const im=e.target.closest("img.pi");if(im){modal(`<img style="width:100%;border-radius:10px" src="${esc(im.src)}" alt=""><div class="bar"><button class="o" id="cn">Close</button></div>`);return}
+ const b=e.target.closest("button,a");if(!b)return;
+ if(b.dataset.e)form(b.dataset.e,b.dataset.i);
+ else if(b.dataset.d){if(confirm("Delete permanently?")){const{error}=await db.from(b.dataset.d).delete().eq("id",b.dataset.i);if(error)alert(error.message);else load()}}
+ else if(b.dataset.c){cat=b.dataset.c;render()}
+ else if(b.id==="sv")save(b.dataset.t,b.dataset.i);else if(b.id==="cn")close();
+ else if(b.id==="out"){await db.auth.signOut();admin=false;render()}
+ else if(b.id==="lg"&&!admin){e.preventDefault();modal(`<h3>Admin login</h3><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="bar"><button id="go">Login</button><button class="o" id="cn">Cancel</button></div>`)}
+ else if(b.id==="go"){const{error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});if(error)return alert(error.message);await chk();close()}});
+async function chk(){const{data:{user}}=await db.auth.getUser();let a=false;
+ if(user){const r=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();a=!!r.data;if(!a){await db.auth.signOut();alert("This account is not an admin.")}}
+ admin=a;await load()}
+document.addEventListener("input",e=>{const i=e.target.id,v=$("pvi");if(!v)return;if(/^a_[zxy]$/.test(i)){v.style.transform=`scale(${$("a_z").value})`;v.style.objectPosition=`${$("a_x").value}% ${$("a_y").value}%`}else if(i==="f_profile_image_url"&&e.target.files[0])v.src=URL.createObjectURL(e.target.files[0])});
+const W=["Data Analyst","Business Analyst","MIS Analyst","Project Coordinator"];let wi=0,io;
+setInterval(()=>{const e=$("ty");if(!e)return;e.style.transform="rotateX(90deg)";setTimeout(()=>{wi=(wi+1)%W.length;e.textContent=W[wi];e.style.transform=""},300)},2300);
+function story(){const j=[...document.querySelectorAll(".job")];$("year").textContent=j[0]?j[0].dataset.y:"";if(io)io.disconnect();if(!("IntersectionObserver"in window)){j.forEach(x=>x.classList.add("on"));return}
+ io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("on",e.isIntersecting);if(e.isIntersecting)$("year").textContent=e.target.dataset.y}),{rootMargin:"-20% 0px -30% 0px"});j.forEach(x=>io.observe(x))}
+document.querySelectorAll(".door").forEach(d=>d.onclick=()=>{document.querySelectorAll(".door").forEach(x=>x.classList.toggle("open",x===d));if(!admin)document.querySelectorAll(".panel").forEach(x=>x.classList.remove("show"));setTimeout(()=>{const p=$(d.dataset.p);p.classList.add("show");p.scrollIntoView()},500)});
+$("th").onclick=()=>{const v=document.body.classList.toggle("dark");try{localStorage.setItem("dk",v?1:"")}catch(e){}};
+try{if(localStorage.getItem("dk"))document.body.classList.add("dark")}catch(e){}
+Object.keys(T).forEach(t=>D[t]=[]);render();
+$("yr").textContent=new Date().getFullYear();chk();
 </script></body></html>
