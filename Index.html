@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chandraprakash Vaishnav | Data & Business Analyst</title>
+<style>
+:root{--bg:#f6f1e7;--fg:#1d232b;--card:#fff;--mut:#69707a;--acc:#d9622b}
+.dark{--bg:#1c2229;--fg:#f1ede4;--card:#283039;--mut:#a3abb5}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;line-height:1.6;transition:.4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:18px;align-items:center;padding:14px 6vw;font-size:14px}
+a{color:inherit;text-decoration:none}nav button{margin-left:auto}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--fg);background:none;color:var(--fg);border-radius:99px;padding:8px 18px;display:inline-block}
+.solid{background:var(--fg);color:var(--bg)}
+section{padding:70px 6vw;max-width:1100px;margin:auto}
+h1{font-size:clamp(38px,8vw,78px);line-height:1.1}h2{font-size:clamp(28px,5vw,44px);margin-bottom:28px}
+.hero{min-height:88vh;display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:30px}
+.flip{display:inline-block;background:var(--card);color:var(--fg);font-size:clamp(24px,5vw,42px);font-weight:700;padding:12px 24px;border-radius:12px;border-top:8px dotted var(--mut);box-shadow:0 8px 24px #0003;margin:12px 0 26px;transition:transform .3s}
+.photo{width:min(300px,70vw);aspect-ratio:4/5;border-radius:160px 160px 20px 20px;background:var(--acc);display:grid;place-items:center;font-size:90px;font-weight:800;color:#fff;overflow:hidden;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px}
+.door{perspective:800px;aspect-ratio:1/2;max-height:340px;background:#0b0e12;border-radius:99px 99px 4px 4px;cursor:pointer;border:0;padding:0;width:100%}
+.leaf{height:100%;border-radius:inherit;background:var(--c);transform-origin:left;transition:transform .6s;display:grid;place-items:center;position:relative}
+.leaf::after{content:"";position:absolute;right:14px;top:55%;width:14px;height:14px;border-radius:50%;background:#f3c64b}
+.leaf span{background:#f3c64b;color:#222;font-weight:700;padding:4px 10px;border-radius:4px;font-size:14px}
+.door:hover .leaf{transform:rotateY(-25deg)}.door.open .leaf{transform:rotateY(-100deg)}
+.panel{display:none;background:var(--card);border-radius:18px;padding:28px;margin-top:30px}.panel.show{display:block;animation:up .5s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.chips span{display:inline-block;border:1px solid var(--mut);border-radius:99px;padding:5px 14px;margin:4px}
+.time{display:grid;grid-template-columns:1fr 1.4fr;gap:30px}
+#year{position:sticky;top:120px;height:max-content;font-size:clamp(44px,11vw,120px);font-weight:800;color:var(--acc)}
+.job{border-left:2px solid var(--mut);padding:0 0 90px 24px;opacity:.3;transition:.4s}.job.on{opacity:1}
+small{color:var(--mut)}
+@media(max-width:600px){.doors{grid-template-columns:repeat(3,1fr);gap:10px}.door .leaf span{font-size:11px;padding:3px 5px}.photo{width:180px}.hero{padding-top:24px}nav a:not(:first-child){display:none}.time{grid-template-columns:1fr}#year{top:52px;background:var(--bg);z-index:2}}
+</style></head><body>
+<nav><a href="#top"><b>CPV</b></a><a href="#work">Work</a><a href="#story">My story</a><a href="#contact">Contact</a><button id="mode" aria-label="Theme badlo">◐</button></nav>
+<section class="hero" id="top">
+<div><small>● Open to full-time roles</small><h1>Hi, I'm<br>Chandraprakash.</h1><h1 style="color:var(--mut)">I am a</h1>
+<div class="flip" id="role">Data Analyst</div><br><a class="btn solid" href="#work">See my work</a> <a class="btn" href="#contact">Contact me</a></div>
+<div class="photo">CV<img src="photo.jpg" alt="Chandraprakash Vaishnav" onerror="this.remove()"></div>
+</section>
+<section id="work"><h2>Open a door</h2>
+<div class="doors">
+<button class="door" style="--c:#2f6fc4" data-p="skills"><div class="leaf"><span>Skills</span></div></button>
+<button class="door" style="--c:#6d6585" data-p="projects"><div class="leaf"><span>Projects</span></div></button>
+<button class="door" style="--c:#5f9e6e" data-p="edu"><div class="leaf"><span>Education</span></div></button>
+</div>
+<div class="panel" id="skills"><h3>Skills</h3><div class="chips"><span>Data Analysis</span><span>MIS Reporting</span><span>Business Analysis</span><span>Statistics</span><span>HR Operations</span><span>Teaching</span></div></div>
+<div class="panel" id="projects"><h3>Projects</h3><p>Work samples coming soon.</p></div>
+<div class="panel" id="edu"><h3>B.Sc. Mathematics &amp; Statistics</h3><p>Dr. Harisingh Gour Vishwavidyalaya, Sagar · 2022–2025</p></div>
+</section>
+<section id="story"><h2>Let's go back in time.</h2><div class="time"><div id="year">2026</div><div>
+<div class="job" data-y="2026"><small>Jul 2026 – Present</small><h3>Project Executive (IIT-JEE/NEET programs)</h3><p>Ex Navodayan Foundation, CoE EMRS Kherwara</p></div>
+<div class="job" data-y="2025"><small>Nov 2025 – Jul 2026</small><h3>HR Trainee</h3><p>NR Switch-N-Radio Services Pvt. Ltd., Kota</p></div>
+<div class="job" data-y="2025"><small>Jul – Oct 2025</small><h3>Business Analyst Intern</h3><p>SaralTech</p></div>
+</div></div></section>
+<section id="contact"><h2>Have a role in mind?<br><span style="color:var(--mut)">Let's talk.</span></h2><a class="btn solid" href="mailto:cpanalyst007@gmail.com">cpanalyst007@gmail.com</a></section>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#mode').onclick=()=>document.body.classList.toggle('dark');
+const roles=['Data Analyst','Business Analyst','MIS Analyst'];let i=0;
+setInterval(()=>{const r=$('#role');r.style.transform='rotateX(90deg)';setTimeout(()=>{r.textContent=roles[++i%3];r.style.transform=''},300)},2200);
+$$('.door').forEach(d=>d.onclick=()=>{$$('.door').forEach(x=>x.classList.toggle('open',x===d));$$('.panel').forEach(p=>p.classList.remove('show'));setTimeout(()=>{const p=document.getElementById(d.dataset.p);p.classList.add('show');p.scrollIntoView({block:'nearest'})},500)});
+const o=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);if(e.isIntersecting)$('#year').textContent=e.target.dataset.y}),{rootMargin:'-30% 0px -40% 0px'});
+$$('.job').forEach(j=>o.observe(j));
+</script></body></html>
