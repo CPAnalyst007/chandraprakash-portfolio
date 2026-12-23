@@ -40,6 +40,14 @@ button,.b{font:inherit;font-weight:600;border:1px solid var(--t);background:var(
 label{display:block;font-weight:600;margin:10px 0 3px;font-size:14px}input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--l);border-radius:10px;background:var(--s);color:var(--t)}input[type=checkbox]{width:auto}
 footer{text-align:center;color:var(--m);padding:30px 18px 90px;font-size:13px}.dr{border:1px dashed var(--m)}
 @media(max-width:600px){.time{grid-template-columns:1fr}#year{top:52px;background:var(--bg);z-index:2}}
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:0;padding:30px 0 0;border-bottom:1px solid var(--l);min-height:82vh}
+.hero>div:first-child{align-self:center;padding-bottom:30px;position:relative;z-index:1}
+.photo{margin:0;align-self:end}.photo .ph{width:100%;height:min(70vh,560px);aspect-ratio:auto;border-radius:0;background:none}
+.ph{width:160px;height:200px;margin:auto;overflow:hidden}.ph i{display:block;width:100%;height:100%}.ph img{width:100%;height:100%;object-fit:contain;transform-origin:bottom;display:block}
+.photo .bar{justify-content:center;padding-bottom:8px}
+.cord{position:absolute;top:0;right:10px;z-index:2;background:none;border:0;padding:0 8px;margin:0;color:var(--t)}.cord:before{content:"";display:block;width:2px;height:70px;background:var(--m);margin:auto;transition:height .2s}.cord:after{content:"";display:block;width:14px;height:22px;border-radius:8px;background:#f3c64b}.cord:active:before{height:95px}
+.strip{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--l);padding:10px 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--m)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.photo .ph{height:420px}}
 </style></head><body>
 <header><div class="w"><nav><a href="#top">Home</a><a href="#about">About</a><a href="#experience">My story</a><a href="#work">Work</a><a href="#contact">Contact</a><button class="o" id="th" aria-label="Change theme">&#9680;</button></nav></div></header>
 <main class="w">
@@ -82,7 +90,7 @@ const mon=d=>d?new Date(d).toLocaleDateString("en",{month:"short",year:"numeric"
 function render(){
  const p=D.profiles[0]||{};
  const a=pp(p.profile_image_url),nm=p.full_name||"Chandraprakash Vaishnav";
- $("top").innerHTML=`<div><div class="m">&#9679; Open to opportunities</div><h1>Hi, I'm ${esc(nm.split(" ")[0])}.<br><span class="m">I am a</span></h1><div class="flip" id="ty">${W[wi]}</div><p><b>${esc(nm)}</b><br>${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}<br>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#work">See my work</a>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Edit profile, photo and resume</button></div>`:""}</div><div class="photo"><div class="ph">${p.profile_image_url?`<i><img src="${esc(ok(a.b))}" alt="${esc(nm)}" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i>`:""}</div></div>`;
+ $("top").innerHTML=`<div><div class="m">&#9679; Open to opportunities</div><h1>Hi, I'm ${esc(nm.split(" ")[0])}.<br><span class="m">I am a</span></h1><div class="flip" id="ty">${W[wi]}</div><p><b>${esc(nm)}</b><br>${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}<br>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#work">See my work</a>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Edit profile, photo and resume</button></div>`:""}</div><div class="photo"><div class="ph">${p.profile_image_url?`<i><img src="${esc(ok(a.b))}" alt="${esc(nm)}" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i>`:""}</div>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Change photo</button></div>`:""}</div><button class="cord" data-cord aria-label="Change theme"></button><div class="strip"><span>Available for work</span><span>Scroll to explore &#8594;</span></div>`;
  const FA=[["Data Analyst","Excel, SQL, Python and Power BI: cleaning, analysing and visualising data to find trends and gaps."],["Business Analyst","Requirement gathering, process mapping, user stories, documentation and UAT support."],["MIS Analyst","DPR, weekly and monthly MIS reports and KPI tracking for senior management."],["Project Coordination","Stakeholder coordination, minutes of meetings, action tracking and early escalation."]];
  $("about_l").innerHTML=`<div class="card" style="grid-column:1/-1">${(p.about||"").split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
  const gs=[...new Set(D.skills.map(s=>s.category||"Other"))];
@@ -118,7 +126,8 @@ async function save(t,id){
  catch(e){alert("Save failed: "+e.message)}}
 document.addEventListener("click",async e=>{const im=e.target.closest("img.pi");if(im){modal(`<img style="width:100%;border-radius:10px" src="${esc(im.src)}" alt=""><div class="bar"><button class="o" id="cn">Close</button></div>`);return}
  const b=e.target.closest("button,a");if(!b)return;
- if(b.dataset.e)form(b.dataset.e,b.dataset.i);
+ if("cord" in b.dataset)$("th").click();
+ else if(b.dataset.e)form(b.dataset.e,b.dataset.i);
  else if(b.dataset.d){if(confirm("Delete permanently?")){const{error}=await db.from(b.dataset.d).delete().eq("id",b.dataset.i);if(error)alert(error.message);else load()}}
  else if(b.dataset.c){cat=b.dataset.c;render()}
  else if(b.id==="sv")save(b.dataset.t,b.dataset.i);else if(b.id==="cn")close();
