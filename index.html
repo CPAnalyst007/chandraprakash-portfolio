@@ -6,7 +6,7 @@
 <style>
 :root{--bg:#f6f1e7;--t:#1d232b;--c:#fff;--m:#69707a;--a:#c2541f;--l:#1d232b22;--s:#1d232b0d}
 .dark{--bg:#1c2229;--t:#f1ede4;--c:#283039;--m:#a3abb5;--a:#f0894f;--l:#ffffff22;--s:#ffffff12}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Inter",system-ui,sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
 h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;line-height:1.2}a{color:var(--a)}.w{max-width:1040px;margin:auto;padding:0 18px}
 header{position:sticky;top:0;z-index:9;background:var(--bg)}
@@ -48,6 +48,12 @@ footer{text-align:center;color:var(--m);padding:30px 18px 90px;font-size:13px}.d
 .cord{position:absolute;top:0;right:10px;z-index:2;background:none;border:0;padding:0 8px;margin:0;color:var(--t)}.cord:before{content:"";display:block;width:2px;height:70px;background:var(--m);margin:auto;transition:height .2s}.cord:after{content:"";display:block;width:14px;height:22px;border-radius:8px;background:#f3c64b}.cord:active:before{height:95px}
 .strip{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--l);padding:10px 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--m)}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.photo .ph{height:420px}}
+body{font-size:18px}
+nav{gap:16px}nav a{font-size:16px}.card h3{font-size:21px}.tag{font-size:15px}.bar button{font-size:15px}label{font-size:16px}footer{font-size:15px}
+.strip{font-size:13px}.leaf span{font-size:clamp(13px,3vw,17px)}.job{opacity:.6}
+#ct{overflow-wrap:anywhere}.card{overflow-wrap:anywhere}
+@media(max-width:600px){#year{position:static}nav{gap:13px}nav a[href="#top"]{display:none}nav a{font-size:15px}.doors{gap:8px}.leaf:after{right:5px;width:7px;height:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><div class="w"><nav><a href="#top">Home</a><a href="#about">About</a><a href="#experience">My story</a><a href="#work">Work</a><a href="#contact">Contact</a><button class="o" id="th" aria-label="Change theme">&#9680;</button></nav></div></header>
 <main class="w">
@@ -92,19 +98,20 @@ function render(){
  const a=pp(p.profile_image_url),nm=p.full_name||"Chandraprakash Vaishnav";
  $("top").innerHTML=`<div><div class="m">&#9679; Open to opportunities</div><h1>Hi, I'm ${esc(nm.split(" ")[0])}.<br><span class="m">I am a</span></h1><div class="flip" id="ty">${W[wi]}</div><p><b>${esc(nm)}</b><br>${esc(p.professional_title||"Data Analyst | Business Analyst | MIS Analyst")}<br>Turning operational data into dashboards, reports and decisions.</p>${ok(p.resume_url)?`<a class="b" href="${esc(p.resume_url)}" target="_blank" rel="noopener">Download Resume</a>`:""}<a class="b o" href="#work">See my work</a>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Edit profile, photo and resume</button></div>`:""}</div><div class="photo"><div class="ph">${p.profile_image_url?`<i><img src="${esc(ok(a.b))}" alt="${esc(nm)}" style="object-position:${a.x}% ${a.y}%;transform:scale(${a.z})"></i>`:""}</div>${admin?`<div class="bar"><button data-e="profiles" data-i="${p.id||""}">Change photo</button></div>`:""}</div><button class="cord" data-cord aria-label="Change theme"></button><div class="strip"><span>Available for work</span><span>Scroll to explore &#8594;</span></div>`;
  const FA=[["Data Analyst","Excel, SQL, Python and Power BI: cleaning, analysing and visualising data to find trends and gaps."],["Business Analyst","Requirement gathering, process mapping, user stories, documentation and UAT support."],["MIS Analyst","DPR, weekly and monthly MIS reports and KPI tracking for senior management."],["Project Coordination","Stakeholder coordination, minutes of meetings, action tracking and early escalation."]];
- $("about_l").innerHTML=`<div class="card" style="grid-column:1/-1">${(p.about||"").split(/\n\s*\n/).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
+ $("about_l").innerHTML=(p.about?`<div class="card" style="grid-column:1/-1">${p.about.split(/\n\s*\n/).map(t=>`<p>${esc(t).replace(/\n/g,"<br>")}</p>`).join("")}</div>`:"")+FA.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p></div>`).join("");
  const gs=[...new Set(D.skills.map(s=>s.category||"Other"))];
  $("skills_l").innerHTML=add("skills")+`<div class="g">`+gs.map(c=>`<div class="card"><h3>${esc(c)}</h3>${D.skills.filter(s=>(s.category||"Other")===c).map(s=>`<div class="${dr(s)}"><span class="tag">${esc(s.name)}</span>${s.proficiency?`<div class="lv"><i style="width:${Math.min(5,s.proficiency)*20}%"></i></div>`:""}${ctl("skills",s)}</div>`).join("")}</div>`).join("")+`</div>`;
  $("experience_l").innerHTML=D.experience.map(x=>`<div class="card job${dr(x)}" data-y="${esc((x.start_date||"").slice(0,4))}"><div class="m">${mon(x.start_date)} - ${x.is_current?"Present":mon(x.end_date)}</div><h3>${esc(x.designation)}</h3><b>${esc(x.company)}</b><div class="m">${esc([x.location,x.employment_type].filter(Boolean).join(" | "))}</div><p>${esc(x.description||"").replace(/\n/g,"<br>")}</p>${ctl("experience",x)}</div>`).join("")+add("experience");
  const cs=["All",...new Set(D.projects.map(x=>x.category).filter(Boolean))];if(!cs.includes(cat))cat="All";
  $("chips").innerHTML=cs.length>2?cs.map(c=>`<button class="${c===cat?"":"o"}" data-c="${esc(c)}">${esc(c)}</button>`).join(""):"";
  $("projects_l").innerHTML=D.projects.filter(x=>cat==="All"||x.category===cat).map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.title)}</h3><p class="m">${esc(x.description||"")}</p>${x.problem?`<p><b>Problem:</b> ${esc(x.problem)}</p>`:""}${x.result?`<p><b>Result:</b> ${esc(x.result)}</p>`:""}${(x.technologies||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}<div class="bar">${ok(x.project_url)?`<a class="b o" href="${esc(x.project_url)}" target="_blank" rel="noopener">View</a>`:""}${ok(x.file_url)?`<a class="b" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>Download file</a>`:""}${ok(x.github_url)?`<a class="b o" href="${esc(x.github_url)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>${ctl("projects",x)}</div>`).join("")+add("projects");
- $("education_l").innerHTML=D.education.map(x=>`<div class="card${dr(x)}"><div class="m">${x.start_year||""} - ${x.end_year||""}</div><h3>${esc(x.degree)}</h3><b>${esc(x.institution)}</b><div class="m">${esc(x.field_of_study||"")}</div><p>${esc(x.description||"")}</p>${ctl("education",x)}</div>`).join("")+add("education");
+ $("education_l").innerHTML=D.education.map(x=>`<div class="card${dr(x)}"><div class="m">${[x.start_year,x.end_year].filter(Boolean).join(" - ")}</div><h3>${esc(x.degree)}</h3><b>${esc(x.institution)}</b><div class="m">${esc(x.field_of_study||"")}</div><p>${esc(x.description||"")}</p>${ctl("education",x)}</div>`).join("")+add("education");
  $("certifications_l").innerHTML=D.certifications.map(x=>`<div class="card${dr(x)}">${ok(x.image_url)?`<img class="pi" src="${esc(x.image_url)}" alt="">`:""}<h3>${esc(x.name)}</h3><div class="m">${esc(x.issuing_organization||"")} ${x.issue_date?"| "+mon(x.issue_date):""}</div>${ok(x.credential_url)?`<a href="${esc(x.credential_url)}" target="_blank" rel="noopener">View certificate</a>`:""}${ctl("certifications",x)}</div>`).join("")+add("certifications");
  const L=(u,n)=>ok(u)?`<br>${n}: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://",""))}</a>`:"";
- $("ct").innerHTML=`${p.email?`Email: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}${p.phone?`<br>Phone: ${esc(p.phone)}`:""}${p.location?`<br>Location: ${esc(p.location)}`:""}${L(p.linkedin_url,"LinkedIn")}${L(p.github_url,"GitHub")}${L(p.portfolio_url,"Portfolio")}`;
+ $("ct").innerHTML=`${p.email?`Email: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}${p.phone?`<br>Phone: <a href="tel:${esc(p.phone.replace(/[^\d+]/g,""))}">${esc(p.phone)}</a>`:""}${p.location?`<br>Location: ${esc(p.location)}`:""}${L(p.linkedin_url,"LinkedIn")}${L(p.github_url,"GitHub")}${L(p.portfolio_url,"Portfolio")}`;
  $("adm").style.display=admin?"block":"none";$("adm").innerHTML=`<b>Admin mode</b> <button class="o" id="out">Logout</button> <span class="m">Faded cards are hidden from visitors.</span>`;
- $("lg").textContent=admin?"":"Admin";document.querySelectorAll(".panel").forEach(e=>{if(admin)e.classList.add("show")});story()}
+ $("lg").textContent=admin?"":"Admin";document.querySelectorAll(".panel").forEach(e=>{if(admin)e.classList.add("show")});["skills_l","projects_l","education_l","certifications_l"].forEach(i=>{const e=$(i);if(!admin&&!e.textContent.trim()&&!e.querySelector("img"))e.innerHTML='<p class="m">Coming soon.</p>'});
+ $("experience").style.display=admin||D.experience.length?"":"none";document.querySelector(".photo").style.display=admin||p.profile_image_url?"":"none";story()}
 function modal(h){$("mb").innerHTML=h;$("md").style.display="flex"}
 const close=()=>$("md").style.display="none";
 function form(t,id){
@@ -130,7 +137,7 @@ document.addEventListener("click",async e=>{const im=e.target.closest("img.pi");
  else if(b.dataset.e)form(b.dataset.e,b.dataset.i);
  else if(b.dataset.d){if(confirm("Delete permanently?")){const{error}=await db.from(b.dataset.d).delete().eq("id",b.dataset.i);if(error)alert(error.message);else load()}}
  else if(b.dataset.c){cat=b.dataset.c;render()}
- else if(b.id==="sv")save(b.dataset.t,b.dataset.i);else if(b.id==="cn")close();
+ else if(b.id==="sv"){b.disabled=true;b.textContent="Saving...";await save(b.dataset.t,b.dataset.i);b.disabled=false;b.textContent="Save"}else if(b.id==="cn")close();
  else if(b.id==="out"){await db.auth.signOut();admin=false;render()}
  else if(b.id==="lg"&&!admin){e.preventDefault();modal(`<h3>Admin login</h3><label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="bar"><button id="go">Login</button><button class="o" id="cn">Cancel</button></div>`)}
  else if(b.id==="go"){const{error}=await db.auth.signInWithPassword({email:$("em").value,password:$("pw").value});if(error)return alert(error.message);await chk();close()}});
@@ -142,7 +149,7 @@ const W=["Data Analyst","Business Analyst","MIS Analyst","Project Coordinator"];
 setInterval(()=>{const e=$("ty");if(!e)return;e.style.transform="rotateX(90deg)";setTimeout(()=>{wi=(wi+1)%W.length;e.textContent=W[wi];e.style.transform=""},300)},2300);
 function story(){const j=[...document.querySelectorAll(".job")];$("year").textContent=j[0]?j[0].dataset.y:"";if(io)io.disconnect();if(!("IntersectionObserver"in window)){j.forEach(x=>x.classList.add("on"));return}
  io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("on",e.isIntersecting);if(e.isIntersecting)$("year").textContent=e.target.dataset.y}),{rootMargin:"-20% 0px -30% 0px"});j.forEach(x=>io.observe(x))}
-document.querySelectorAll(".door").forEach(d=>d.onclick=()=>{document.querySelectorAll(".door").forEach(x=>x.classList.toggle("open",x===d));if(!admin)document.querySelectorAll(".panel").forEach(x=>x.classList.remove("show"));setTimeout(()=>{const p=$(d.dataset.p);p.classList.add("show");p.scrollIntoView()},500)});
+let dt;document.querySelectorAll(".door").forEach(d=>d.onclick=()=>{const was=d.classList.contains("open");clearTimeout(dt);document.querySelectorAll(".door").forEach(x=>x.classList.toggle("open",x===d&&!was));if(!admin)document.querySelectorAll(".panel").forEach(x=>x.classList.remove("show"));if(was)return;dt=setTimeout(()=>{const p=$(d.dataset.p);p.classList.add("show");p.scrollIntoView()},500)});
 $("th").onclick=()=>{const v=document.body.classList.toggle("dark");try{localStorage.setItem("dk",v?1:"")}catch(e){}};
 try{if(localStorage.getItem("dk"))document.body.classList.add("dark")}catch(e){}
 Object.keys(T).forEach(t=>D[t]=[]);render();
